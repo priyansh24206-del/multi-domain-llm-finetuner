@@ -1,0 +1,14 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -t multi-domain-backend -f backend/Dockerfile .
+      - name: Build frontend image
+        run: docker build -t multi-domain-frontend -f frontend/Dockerfile frontend

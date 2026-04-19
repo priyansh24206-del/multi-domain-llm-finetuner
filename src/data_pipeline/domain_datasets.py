@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Dict, List
 
 
 @dataclass(frozen=True)
@@ -10,10 +9,10 @@ class DomainDatasetConfig:
     name: str
     description: str
     task: str
-    sample_pairs: List[dict[str, str]]
+    sample_pairs: list[dict[str, str]]
 
 
-DOMAIN_DATASETS: Dict[str, DomainDatasetConfig] = {
+DOMAIN_DATASETS: dict[str, DomainDatasetConfig] = {
     "finance": DomainDatasetConfig(
         name="finance",
         description="Financial QA and support prompts",

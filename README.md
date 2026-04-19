@@ -1,21 +1,41 @@
 # Multi-Domain LLM Fine-Tuner
 
-## Project Description
-This project aims to fine-tune large language models (LLMs) for multi-domain applications. The goal is to create a robust and adaptable system that can understand and generate human-like text across various domains such as healthcare, finance, education, and more.
+Production-oriented starter project for multi-domain LLM fine-tuning with:
+- Multi-domain data pipeline
+- Domain-aware training loop (LoRA-style workflow scaffold)
+- Evaluation (BLEU, ROUGE-L, perplexity)
+- FastAPI backend
+- React frontend
+- Docker and GitHub Actions CI
 
-## Project Structure
-- `data/`: Contains datasets used for training and evaluation.
-- `src/`: Source code for the fine-tuning process, including model definitions and training scripts.
-- `notebooks/`: Jupyter notebooks for exploratory data analysis and visualization.
-- `requirements.txt`: Python dependencies for the project.
-- `README.md`: Project overview and documentation.
+## Supported Domains
+- finance
+- healthcare
+- legal
+- ecommerce
+- code
 
-## Getting Started
-To get started with the multi-domain LLM fine-tuner, clone the repository and install the required dependencies by running:
-
+## Quickstart
 ```bash
-pip install -r requirements.txt
+chmod +x setup.sh
+./setup.sh
+source venv/bin/activate
+python -m src.data_pipeline.download_datasets
+python -m src.training.train --domain finance
+python backend/app.py
 ```
 
-## Contributing
-Contributions are welcome! Please submit a pull request for any enhancements or bug fixes.
+Frontend:
+```bash
+cd frontend
+npm install
+npm start
+```
+
+## Project Layout
+- `src/` core data/training/evaluation/inference modules
+- `backend/` FastAPI app
+- `frontend/` React app
+- `tests/` Python tests
+- `configs/` YAML config files
+- `docker/` training/inference Dockerfiles

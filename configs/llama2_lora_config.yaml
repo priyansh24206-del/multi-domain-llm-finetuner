@@ -1,0 +1,11 @@
+model:
+  name: meta-llama/Llama-2-7b-hf
+  quantization: 4bit
+lora:
+  r: 8
+  alpha: 16
+  dropout: 0.05
+training:
+  batch_size: 2
+  gradient_accumulation_steps: 8
+  fp16: true

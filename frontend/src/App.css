@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  color: #1f2937;
+}
+
+.app {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+textarea {
+  width: 100%;
+  margin: 12px 0;
+}
+
+button {
+  padding: 8px 16px;
+}
+
+nav a {
+  margin-right: 8px;
+}
